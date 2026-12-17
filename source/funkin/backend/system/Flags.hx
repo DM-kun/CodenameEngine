@@ -97,6 +97,9 @@ class Flags {
 	public static var DEFAULT_GIRLFRIEND:String = "gf";
 	public static var DEFAULT_OPPONENT:String = "dad";
 
+	@:also(funkin.game.StrumLine.FALLBACK_NOTESKIN)
+	public static var DEFAULT_NOTESKIN:String = "default";
+
 	@:also(funkin.game.PlayState.difficulty)
 	public static var DEFAULT_DIFFICULTY:String = "normal";
 	public static var DEFAULT_STAGE:String = "stage";

@@ -5,12 +5,7 @@ import flixel.math.FlxAngle;
 import flixel.util.typeLimit.OneOfTwo;
 import funkin.backend.system.Conductor;
 
-class Strum extends FlxSprite {
-	/**
-	 * Extra data that can be added to the strum.
-	**/
-	public var extra:Map<String, Dynamic> = [];
-
+class Strum extends FunkinSprite {
 	/**
 	 * Which animation suffix on characters that should be used when hitting notes.
 	 */
@@ -141,7 +136,7 @@ class Strum extends FlxSprite {
 
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
-		if (cpu && getAnim() == "confirm" && lastHit + (Conductor.crochet * 0.5) < Conductor.songPosition)
+		if (cpu && getAnimName() == "confirm" && lastHit + (Conductor.crochet * 0.5) < Conductor.songPosition)
 			playAnim("static");
 	}
 
@@ -154,6 +149,18 @@ class Strum extends FlxSprite {
 			lastDrawCameras = cameras.copy();
 		}
 		super.draw();
+	}
+
+	public override function playAnim(AnimName:String, ?Force:Null<Bool>, Context:PlayAnimContext = NONE, Reversed:Bool = false, Frame:Int = 0) {
+		if (Force == null) {
+			var anim = animDatas.get(AnimName);
+			Force = (anim != null && anim.forced == false) ? false : true;
+		}
+
+		super.playAnim(AnimName, Force, Reversed, Frame);
+
+		centerOffsets();
+		centerOrigin();
 	}
 
 	@:noCompletion public static inline final PIX180:Float = 565.4866776461628; // 180 * Math.PI
@@ -251,7 +258,7 @@ class Strum extends FlxSprite {
 	 * @param justReleased Whenever the player just released the button
 	**/
 	public function updatePlayerInput(pressed:Bool, justPressed:Bool, justReleased:Bool) {
-		switch(getAnim()) {
+		switch(getAnimName()) {
 			case "confirm":
 				if (justReleased || !pressed)
 					playAnim("static");
@@ -273,23 +280,5 @@ class Strum extends FlxSprite {
 	public inline function press(time:Float) {
 		lastHit = time;
 		playAnim("confirm");
-	}
-
-	/**
-	 * Plays an animation.
-	 * @param anim The animation name
-	 * @param force Whenever the animation should be forced to play
-	**/
-	public function playAnim(anim:String, force:Bool = true) {
-		animation.play(anim, force);
-		centerOffsets();
-		centerOrigin();
-	}
-
-	/**
-	 * Gets the current animation name.
-	**/
-	public inline function getAnim() {
-		return animation.name;
 	}
 }

@@ -8,6 +8,7 @@ import funkin.backend.chart.ChartData;
 import funkin.backend.scripting.events.note.*;
 import funkin.backend.system.Conductor;
 import funkin.backend.system.Controls;
+import funkin.backend.utils.XMLUtil;
 
 /**
  * Group of strums, that contains the strums and notes.
@@ -94,6 +95,11 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	 * Extra data that can be added to the strum line.
 	**/
 	public var extra:Map<String, Dynamic> = [];
+	/**
+	 * XML data for the strums and notes.
+	 * TO-DO: Actually make use of this.
+	 */
+	public var xml:Access;
 
 	private function get_ghostTapping() {
 		if (this.ghostTapping != null) return this.ghostTapping;
@@ -121,6 +127,8 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	 * You can only change it in the Charter.
 	**/
 	public var strumScale:Float = 1;
+
+	public static var FALLBACK_NOTESKIN:String = Flags.DEFAULT_NOTESKIN;
 
 	public function new(characters:Array<Character>, startingPos:FlxPoint, strumScale:Float, cpu:Bool = false, opponentSide:Bool = true, ?controls:Controls, ?vocalPrefix:String = "") {
 		super();
@@ -476,21 +484,22 @@ class StrumLine extends FlxTypedGroup<Strum> {
 		var event = EventManager.get(StrumCreationEvent).recycle(babyArrow, (PlayState.instance != null) ? (PlayState.instance.strumLines.members.indexOf(this)) : ID, i, animPrefix);
 		event.__doAnimation = playIntroAnimation == null ? (!MusicBeatState.skipTransIn && ((PlayState.instance != null) ? (PlayState.instance.introLength > 0) : true)) : playIntroAnimation;
 		if (spritePath != null) event.sprite = spritePath;
+
 		if (PlayState.instance != null) event = PlayState.instance.gameAndCharsEvent("onStrumCreation", event);
 
 		if (!event.cancelled) {
 			babyArrow.frames = Paths.getFrames(event.sprite);
-			babyArrow.animation.addByPrefix('green', 'arrowUP');
-			babyArrow.animation.addByPrefix('blue', 'arrowDOWN');
-			babyArrow.animation.addByPrefix('purple', 'arrowLEFT');
-			babyArrow.animation.addByPrefix('red', 'arrowRIGHT');
+			babyArrow.addAnim('green', 'arrowUP');
+			babyArrow.addAnim('blue', 'arrowDOWN');
+			babyArrow.addAnim('purple', 'arrowLEFT');
+			babyArrow.addAnim('red', 'arrowRIGHT');
 
 			babyArrow.antialiasing = true;
 			babyArrow.setGraphicSize(Std.int((babyArrow.width * Flags.DEFAULT_NOTE_SCALE) * strumScale));
 
-			babyArrow.animation.addByPrefix('static', 'arrow${event.animPrefix.toUpperCase()}');
-			babyArrow.animation.addByPrefix('pressed', '${event.animPrefix} press', 24, false);
-			babyArrow.animation.addByPrefix('confirm', '${event.animPrefix} confirm', 24, false);
+			babyArrow.addAnim('static', 'arrow${event.animPrefix.toUpperCase()}');
+			babyArrow.addAnim('pressed', '${event.animPrefix} press', 24, false);
+			babyArrow.addAnim('confirm', '${event.animPrefix} confirm', 24, false);
 		}
 
 		babyArrow.cpu = cpu;

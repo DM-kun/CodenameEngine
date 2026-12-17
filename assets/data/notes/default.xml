@@ -1,0 +1,44 @@
+<!DOCTYPE codename-engine-noteskin>
+<!-- There's prolly a better design for this -->
+<noteskin sprite="game/notes/default" scale="0.7">
+	<strum id="0"> <!-- LEFT -->
+		<anim name="static" anim="arrowLEFT" />
+		<anim name="pressed" anim="left press" />
+		<anim name="confirm" anim="left confirm" />
+	</strum>
+	<note id="0">
+		<anim name="scroll" anim="purple0" />
+		<anim name="hold" anim="purple hold piece" />
+		<anim name="holdend" anim="pruple end hold" />
+	</note>
+	<strum id="1"> <!-- DOWN -->
+		<anim name="static" anim="arrowDOWN" />
+		<anim name="pressed" anim="down press" />
+		<anim name="confirm" anim="down confirm" />
+	</strum>
+	<note id="1">
+		<anim name="scroll" anim="blue0" />
+		<anim name="hold" anim="blue hold piece" />
+		<anim name="holdend" anim="blue hold end" />
+	</note>
+	<strum id="2"> <!-- UP -->
+		<anim name="static" anim="arrowUP" />
+		<anim name="pressed" anim="up press" />
+		<anim name="confirm" anim="up confirm" />
+	</strum>
+	<note id="2">
+		<anim name="scroll" anim="green0" />
+		<anim name="hold" anim="green hold piece" />
+		<anim name="holdend" anim="green hold end" />
+	</note>
+	<strum id="3"> <!-- RIGHT -->
+		<anim name="static" anim="arrowRIGHT" />
+		<anim name="pressed" anim="right press" />
+		<anim name="confirm" anim="right confirm" />
+	</strum>
+	<note id="3">
+		<anim name="scroll" anim="red0" />
+		<anim name="hold" anim="red hold piece" />
+		<anim name="holdend" anim="red hold end" />
+	</note>
+</noteskin>
