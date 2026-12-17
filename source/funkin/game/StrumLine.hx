@@ -482,6 +482,8 @@ class StrumLine extends FlxTypedGroup<Strum> {
 		if((data != null) && (data.scrollSpeed != null))
 			babyArrow.scrollSpeed = data.scrollSpeed;
 
+		babyArrow.applyStageMatrix = babyArrow.postStageMatrixApply = false;
+
 		var event = EventManager.get(StrumCreationEvent).recycle(babyArrow, (PlayState.instance != null) ? (PlayState.instance.strumLines.members.indexOf(this)) : ID, i, animPrefix);
 		event.__doAnimation = playIntroAnimation == null ? (!MusicBeatState.skipTransIn && ((PlayState.instance != null) ? (PlayState.instance.introLength > 0) : true)) : playIntroAnimation;
 		if (spritePath != null) event.sprite = spritePath;
