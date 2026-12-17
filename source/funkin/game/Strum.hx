@@ -4,6 +4,7 @@ import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
 import flixel.util.typeLimit.OneOfTwo;
 import funkin.backend.FunkinSprite;
+import funkin.backend.scripting.events.sprite.PlayAnimContext;
 import funkin.backend.system.Conductor;
 
 class Strum extends FunkinSprite {
