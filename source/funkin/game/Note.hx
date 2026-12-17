@@ -3,6 +3,7 @@ package funkin.game;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
 import flixel.math.FlxRect;
+import funkin.backend.FunkinSprite;
 import funkin.backend.chart.ChartData;
 import funkin.backend.scripting.events.note.NoteCreationEvent;
 import funkin.backend.system.Conductor;
